@@ -103,7 +103,7 @@ const TRIPS = {
     stays: [['Opossum Creek Retreat', 'Fayetteville', 'Our own cabin in the woods, minutes from the bridge.', 4.8], ['New River Cabins', 'Near the gorge', 'Simple cabins with room for three.', 4.5], ['Quality Inn New River Gorge', 'Fayetteville', 'Easy, comfortable, close to everything.', 4.1]] },
   falls: { name: 'Niagara Falls and the Finger Lakes, New York', sign: 'Niagara and the Finger Lakes', st: 'New York', view: 0,
     line: 'Ride a boat into Niagara Falls. Then walk behind the waterfalls at Watkins Glen, with the leaves at their best.',
-    fly: 'I fly to Buffalo and you two pick me up', drive: 'About 3¼ hours, Pittsburgh to Buffalo', ph: ['letch', 'niagara', 'watkins', 'taug', 'rainbow'],
+    fly: 'I fly to Buffalo and you two pick me up', drive: 'About 3¼ hours, Pittsburgh to Buffalo', ph: ['niagara', 'letch', 'watkins', 'taug', 'rainbow'],
     days: [
       [['Pick me up in Buffalo', 42.9394, -78.7335, 'You and Dante drive up in the morning. I land around lunch.', 'Easy'],
        ['Boat into Niagara Falls', 43.0873, -79.0690, 'Ponchos on. The Maid of the Mist goes right up into the roar.', 'Easy'],
