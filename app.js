@@ -10,8 +10,14 @@ const save = () => { try { sessionStorage.setItem('dad4', JSON.stringify(S)); } 
 
 // photos
 // tall crops keep the best part of the picture in view
-const url = (k, w, h) => { const p = PHOTOS[k]; return `https://images.unsplash.com/photo-${p[0]}?auto=format&q=72&w=${w}` + (h ? `&h=${h}&fit=crop&crop=focalpoint&fp-x=${p[4]}&fp-y=.5` : ''); };
+const url = (k, w, h) => { const p = PHOTOS[k]; if (p.w) { const q = p.w.slice(0, 5) + encodeURIComponent(p.w.slice(5)); return `https://thumb.wikimedia.org/wikipedia/commons/thumb/${q}/${w > 500 ? 960 : 500}px-${q.slice(5)}`; } return `https://images.unsplash.com/photo-${p[0]}?auto=format&q=72&w=${w}` + (h ? `&h=${h}&fit=crop&crop=focalpoint&fp-x=${p[4]}&fp-y=.5` : ''); };
 const paint = (el, k, w = 1100, h = 760) => { const i = new Image; i.onload = () => el.style.backgroundImage = `url("${i.src}")`; i.src = url(k, w, h); };
+
+// a picture for every stop and hotel: a photo, or a drawing
+const art = k => `<svg class="pic" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DRAW[k]}</svg>`;
+const pic = k => !k ? '' : k[0] === '@' ? art(k.slice(1)) : `<img class="pic" src="${url(k, 900, 520)}" alt="${PHOTOS[k][1]}" loading="lazy">`;
+// if a photo is slow to answer, try once more, then draw something instead
+const heal = r => A('img.pic', r).forEach(i => i.addEventListener('error', () => { if (i.dataset.r) { i.outerHTML = art('hike'); return; } i.dataset.r = 1; const s = i.src; setTimeout(() => { i.src = s + (s.includes('?') ? '&' : '?') + 'r=1'; }, 1500); }));
 
 // which trips fit
 const inS = () => WEEKENDS.filter(w => S.season === 'any' || w.s === S.season);
@@ -100,8 +106,9 @@ const guide = () => {
 <div class="facts"><div class="sign green">Your flight<b>${t.fly}</b></div><div class="sign green">Drive after we land<b>${t.drive}</b></div><div class="sign green">Who’s coming<b>You, me and Dante</b></div></div>
 <div><h3 style="font-size:30px">What we could do</h3><p>Tap a day. Tell me what you like, and swap what you don’t.</p><div class="tabs" role="tablist">${DAYS.map((d, i) => `<button role="tab" id="d${i}" aria-controls="day" aria-selected="${i === S.day}">${d}</button>`).join('')}</div>
 <div class="day" id="day" role="tabpanel"><div id="map" aria-label="Map of the day"></div><div id="stops"></div></div></div>
-<div><h3 style="font-size:30px">Where we could stay</h3><p>Examples in the right range. I’ll book once we pick dates.</p><div class="stays">${t.stays.map((s, i) => `<div class="sign blue"><h4>${s[0]}</h4><p class="rt">${s[1]}. Guests rate it ${s[3]} out of 5.</p><p>${s[2]}</p><button class="chip" data-s="${i}" aria-pressed="${S.stay[S.trip] === i}"></button></div>`).join('')}</div></div>
-<details><summary>Photo credits</summary><ul>${t.ph.map(k => { const p = PHOTOS[k]; return `<li><a href="https://unsplash.com/photos/${p[3]}">${p[1]}</a>, ${p[2]}</li>`; }).join('')}</ul><p style="font-size:15px">Photos from Unsplash, cropped to fit.</p></details></div>`;
+<div><h3 style="font-size:30px">Where we could stay</h3><p>Examples in the right range. I’ll book once we pick dates.</p><div class="stays">${t.stays.map((s, i) => `<div class="sign blue">${STAYPIC[s[0]] ? `<figure>${pic(STAYPIC[s[0]])}<figcaption>${STAYPIC[s[0]] === 'fitger' ? '' : 'Nearby: '}${PHOTOS[STAYPIC[s[0]]][1]}</figcaption></figure>` : ''}<h4>${s[0]}</h4><p class="rt">${s[1]}. Guests rate it ${s[3]} out of 5.</p><p>${s[2]}</p><a class="see" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ' ' + s[1] + ' ' + t.st)}">See hotel photos</a><button class="chip" data-s="${i}" aria-pressed="${S.stay[S.trip] === i}"></button></div>`).join('')}</div></div>
+<details><summary>Photo credits</summary><ul>${[...new Set([...t.ph, ...t.days.flat().flatMap(s => [PIC[s[0]], s[5] && PIC[s[5][0]]]), ...t.stays.map(s => STAYPIC[s[0]])])].filter(k => k && k[0] !== '@').map(k => { const p = PHOTOS[k]; return p.w ? `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.w.slice(5))}">${p[1]}</a>, ${p[2]}, ${p.by ? `<a href="https://creativecommons.org/licenses/${p.by}">${p.lic}</a>` : p.lic}</li>` : `<li><a href="https://unsplash.com/photos/${p[3]}">${p[1]}</a>, ${p[2]}</li>`; }).join('')}</ul><p style="font-size:15px">Photos from Unsplash and Wikimedia Commons, cropped to fit.</p></details></div>`;
+  heal($('guide'));
   A('.gal img').forEach(i => i.addEventListener('error', () => i.closest('figure').remove()));
   A('.tabs button').forEach((b, i) => { b.addEventListener('click', () => { S.day = i; day(); }); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { S.day = (i + d + 4) % 4; day(); $('d' + S.day).focus(); } }); });
   const st = () => A('[data-s]').forEach((b, i) => { const on = S.stay[S.trip] === i; b.setAttribute('aria-pressed', on); b.textContent = on ? 'This one' : 'I like this one'; }); st();
@@ -113,8 +120,8 @@ const guide = () => {
 const day = () => {
   const D = TRIPS[S.trip].days[S.day], L0 = D.map((_, i) => stopOf(S.day, i)), want = S.want[S.trip] || [];
   A('.tabs button').forEach((b, i) => { b.setAttribute('aria-selected', i === S.day); b.tabIndex = i === S.day ? 0 : -1; });
-  $('stops').innerHTML = L0.map((s, i) => { const o = D[i][5] ? (s === D[i] ? D[i][5] : D[i]) : null; return `<div class="stop">${PIC[s[0]] ? `<img class="pic" src="${url(PIC[s[0]], 900, 520)}" alt="" loading="lazy">` : ''}<i>${i + 1}</i><div><h4>${s[0]}</h4><p class="ef">${{ Easy: 'Easy going', Moderate: 'Some walking', Bigger: 'More of a workout' }[s[4]]}</p><p>${s[3]}</p><div class="acts"><button class="chip" data-w8="${i}" aria-pressed="${want.includes(s[0])}">${want.includes(s[0]) ? 'I’m in' : 'I’d like this'}</button>${o ? `<button class="chip" data-sw="${i}">Swap: ${o[0]}</button>` : ''}</div></div></div>`; }).join('');
-  A('.pic').forEach(i => i.addEventListener('error', () => i.remove()));
+  $('stops').innerHTML = L0.map((s, i) => { const o = D[i][5] ? (s === D[i] ? D[i][5] : D[i]) : null; return `<div class="stop">${pic(PIC[s[0]])}<i>${i + 1}</i><div><h4>${s[0]}</h4><p class="ef">${{ Easy: 'Easy going', Moderate: 'Some walking', Bigger: 'More of a workout' }[s[4]]}</p><p>${s[3]}</p><div class="acts"><button class="chip" data-w8="${i}" aria-pressed="${want.includes(s[0])}">${want.includes(s[0]) ? 'I’m in' : 'I’d like this'}</button>${o ? `<button class="chip" data-sw="${i}">Swap: ${o[0]}</button>` : ''}</div></div></div>`; }).join('');
+  heal($('stops'));
   A('[data-w8]').forEach(b => b.addEventListener('click', () => { const n = L0[b.dataset.w8][0], w = S.want[S.trip] || [], on = !w.includes(n); S.want[S.trip] = on ? [...w, n] : w.filter(q => q !== n); b.setAttribute('aria-pressed', on); b.textContent = on ? 'I’m in' : 'I’d like this'; save(); }));
   A('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, n = L0[i][0]; S.swap[S.trip + S.day + i] = L0[i] === D[i]; S.want[S.trip] = (S.want[S.trip] || []).filter(q => q !== n); day(); A('.stop')[i].querySelector('.chip').focus({ preventScroll: true }); }));
   if (map) { pins.clearLayers(); const ll = L0.map((s, i) => { L.marker([s[1], s[2]], { title: s[0], alt: `${i + 1}. ${s[0]}`, icon: L.divIcon({ className: 'pin', html: i + 1, iconSize: [36, 36] }) }).bindPopup(s[0]).addTo(pins); return [s[1], s[2]]; }); map.fitBounds(ll, { padding: [44, 44], maxZoom: 12, animate: false }); }
