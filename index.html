@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Dad</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An interactive Christmas card for Dad. He unwraps a drawn gift, answers a few playful questions, scratches a panel to reveal a surprise, picks weekends, sees the trips that fit them and copies his reply. Also: scratch-off card, digital gift, greeting card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* Park poster idea, wrapped as a present: pine ground, coral ribbon, one screen at a time */
+:root{color-scheme:light dark;--pine:#14493f;--deep:#0d342d;--sun:#ff7a52;--cream:#fff4dc;--ink:#12302d;--mist:#cfe3db}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:#fff;font:18px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{font-size:clamp(34px,8vw,48px)}h2:focus{outline:none}p{margin:0}
+button,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+.step{min-height:100vh;min-height:100svh;max-width:1080px;margin:auto;padding:28px 20px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;animation:in .45s ease-out}
+.step[hidden]{display:none}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.mid{text-align:center;align-items:center}.nar{width:100%;max-width:560px;margin-inline:auto}
+.go{min-height:56px;padding:12px 28px;border:0;border-radius:12px;background:var(--sun);color:#2b0f05;font-weight:700;font-size:19px;cursor:pointer}
+.go:disabled{background:#8fb0a7;color:var(--ink);cursor:default}
+.back{min-height:44px;padding:8px 14px;border:0;background:none;color:var(--mist);text-decoration:underline;cursor:pointer;align-self:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#gift{border:0;background:none;padding:0;cursor:pointer;width:min(78vw,340px);color:inherit}
+#gift svg{width:100%;height:auto;display:block;overflow:visible}
+#box{animation:wig 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wig{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-3deg)}84%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}}
+#lid{transition:transform .7s cubic-bezier(.3,-.3,.5,1),opacity .7s}
+.open #lid{transform:translate(60px,-170px) rotate(28deg);opacity:0}.open #box{animation:none}
+</style>
+<section class="step mid" id="s0"><h1>Merry Christmas, Dad</h1>
+<button id="gift" aria-label="Open your gift"><svg viewBox="0 0 300 270" aria-hidden="true"><ellipse cx="150" cy="256" rx="136" ry="12" fill="#0d342d"/><g id="box"><path fill="#fff4dc" d="M34 112h232v142H34z"/><path fill="#f0dcb4" d="M206 112h60v142h-60z"/><path fill="#ff7a52" d="M130 112h40v142h-40z"/><g id="lid"><path fill="#fff9ea" d="M20 74h260v44H20z"/><path fill="#f0dcb4" d="M20 110h260v8H20z"/><path fill="#ff7a52" d="M126 74h48v44h-48z"/><path fill="#ff7a52" d="M150 74C96 78 66 46 86 26s56 8 64 48c8-40 44-68 64-48s-10 52-64 48z"/><path fill="#b93a14" d="M142 70c-28-2-48-18-40-28s30 6 40 28zM158 70c28-2 48-18 40-28s-30 6-40 28z"/><circle cx="150" cy="72" r="13" fill="#e25b32"/></g></g></svg></button>
+<p style="font-size:20px;font-weight:700">Tap your gift to open it</p></section>
+
+<style>
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pic{display:block;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:var(--cream);color:var(--ink);font-weight:700;text-align:left;cursor:pointer}
+.pic svg{display:block;width:100%;height:auto}.pic b{display:block;padding:12px 16px}
+@media(max-width:600px){#s1 .pic{display:grid;grid-template-columns:44% 1fr;align-items:center}}
+.pic:hover,.big:hover{border-color:var(--sun)}
+.big{display:block;width:100%;min-height:64px;margin-bottom:12px;padding:14px 18px;border:3px solid transparent;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700;text-align:left;cursor:pointer}
+.big small{display:block;font-size:16px;font-weight:400}
+</style>
+<section class="step" id="s1" hidden><h2 tabindex="-1">Before you see it, three quick questions.</h2><p>Where would you rather have your morning coffee?</p>
+<div class="row"><button class="pic" data-k="view" data-v="0"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#ffe3a8" d="M0 0h400v240H0z"/><circle cx="96" cy="56" r="26" fill="#ff8a5c"/><path fill="#c98f7a" d="M0 96c60-40 110-44 170-14s120-40 230 6v60H0z"/><path fill="#d9682e" d="M0 122c50-22 110-22 160-4s130-20 240-2v32H0z"/><g fill="#e8a02f"><circle cx="34" cy="128" r="18"/><circle cx="150" cy="132" r="15"/><circle cx="268" cy="130" r="17"/><circle cx="352" cy="126" r="20"/></g><g fill="#b3381f"><circle cx="70" cy="132" r="15"/><circle cx="196" cy="134" r="13"/><circle cx="312" cy="132" r="16"/></g><path fill="#3f8a99" d="M0 144h400v96H0z"/><g opacity=".45"><path fill="#e8a02f" d="M16 146h36v26H16zM252 146h32v24h-32zM334 146h36v30h-36z"/><path fill="#b3381f" d="M58 146h26v20H58zM300 146h26v22h-26z"/></g><path fill="#8c564b" d="M168 240l22-62h22l22 62z"/><path fill="#7a4a33" d="M182 200h38v4h-38zM176 218h50v4h-50z"/><path fill="#fff4dc" d="M270 200c20 8 60 8 84 0-10 16-72 16-84 0z"/><path fill="#7a4a33" d="M276 200h72v3h-72z"/></svg><b>By a quiet lake</b></button><button class="pic" data-k="view" data-v="1"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#cfe6ee" d="M0 0h400v240H0z"/><circle cx="288" cy="62" r="28" fill="#ffd45e"/><path fill="#e9b27a" d="M0 98c50-34 80-22 124-4s70-34 122-26 94 40 154 14v158H0z"/><path fill="#dd8142" d="M0 128c60-10 80-44 140-22s92 30 142 8 78-8 118 6v120H0z"/><path fill="#c65a2a" d="M0 150c44 14 96-22 158 2s96 26 146 4 68-10 96-4v88H0z"/><path fill="#9c3b22" d="M0 186c70-26 120-6 186 6s140-28 214-14v62H0z"/><path fill="#7a2c1e" d="M0 214c90-22 170-4 250 0s110-12 150-10v36H0z"/><path fill="none" stroke="#fff1cf" stroke-width="7" stroke-linecap="round" d="M150 240c10-22 70-18 78-32s-52-10-44-22 40-6 62-12"/><g fill="#e8a02f"><path d="M18 232l16-66 16 66zM44 236l13-50 13 50zM348 232l15-62 15 62zM374 236l13-76 13 76z"/></g></svg><b>On a mountain porch</b></button><button class="pic" data-k="view" data-v="2"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#cfe6ee" d="M0 0h400v240H0z"/><g fill="#d9682e"><circle cx="30" cy="104" r="34"/><circle cx="122" cy="108" r="26"/><circle cx="200" cy="112" r="22"/></g><g fill="#e8a02f"><circle cx="78" cy="98" r="34"/><circle cx="162" cy="112" r="24"/></g><g fill="#b3381f"><circle cx="54" cy="120" r="26"/><circle cx="104" cy="124" r="22"/><circle cx="228" cy="122" r="16"/></g><path fill="#7a4a33" d="M0 128h250v14H0z"/><path fill="#fff9ea" d="M112 102h34v32h-34z"/><path fill="#26343a" d="M106 104l23-20 23 20z"/><path fill="#26343a" d="M124 118h10v16h-10z"/><path fill="#2c7f8c" d="M0 140h400v100H0z"/><path fill="#46aab5" d="M0 176c80-10 160 8 240 0s120-4 160 0v64H0z"/><path fill="#fff" d="M286 62v108h-52c30-26 46-62 52-108z"/><path fill="#fff1cf" d="M294 78c20 26 34 58 38 92h-38z"/><path fill="#7a4a33" d="M287 50h5v128h-5z"/><path fill="#b93a14" d="M222 178h126c-6 20-18 28-34 28h-66c-14 0-22-10-26-28z"/><path fill="#fff" opacity=".5" d="M210 214h150v4H210zM60 200h70v4H60z"/></svg><b>By a harbor, watching boats</b></button></div></section>
+
+<section class="step" id="s2" hidden><div class="nar"><h2 tabindex="-1">What’s your speed on a day off?</h2><div style="margin-top:22px">
+<button class="big" data-k="pace" data-v="Take it easy">Take it easy<small>Good views, good food</small></button>
+<button class="big" data-k="pace" data-v="A bit of both">A bit of both<small>One easy walk, then relax</small></button>
+<button class="big" data-k="pace" data-v="Keep me moving">Keep me moving<small>Wear me out</small></button></div></div><button class="back">Back</button></section>
+
+<section class="step" id="s3" hidden><div class="nar"><h2 tabindex="-1">Long drive. Who picks the music?</h2><div style="margin-top:22px">
+<button class="big" data-k="music" data-v="Dad picks">Me, obviously</button>
+<button class="big" data-k="music" data-v="Dom picks">Dom, I trust him</button>
+<button class="big" data-k="music" data-v="Windows down, no music">Nobody. Windows down.</button></div></div><button class="back">Back</button></section>
+
+<style>
+#tk{position:relative;width:100%;max-width:560px;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--ink);text-align:left}
+#tk .top{background:var(--sun);color:#2b0f05;padding:14px 20px}#tk h3{font-size:clamp(28px,7.4vw,38px)}
+#tk dl{margin:0;padding:18px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+#tk dt{font-size:15px}#tk dd{margin:0;font-weight:700;line-height:1.3}
+#scr{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="step mid" id="s4" hidden><h2 tabindex="-1" id="h4">Now scratch the ticket.</h2><p id="p4">Rub it with your finger to see your gift.</p>
+<div id="tk"><div id="face" aria-hidden="true"><div class="top"><h3>We’re going on a fall trip!</h3></div><dl><div><dt>Traveler</dt><dd>Dad</dd></div><div><dt>With</dt><dd>Dom, plus my brother if he’s free</dd></div><div><dt>From</dt><dd>Pittsburgh</dd></div><div><dt>To</dt><dd>You pick</dd></div><div><dt>When</dt><dd>October 2027, when the leaves turn</dd></div><div><dt>Flights and stay</dt><dd>On me</dd></div></dl></div><canvas id="scr" aria-hidden="true"></canvas></div>
+<button class="back" id="skip">Reveal it without scratching</button><button class="go" id="on4" hidden>See what’s next</button></section>
+
+
+<style>
+.opt{display:block;cursor:pointer;margin-bottom:10px;position:relative}
+.opt>span{display:flex;align-items:center;gap:2px 12px;flex-wrap:wrap;min-height:54px;padding:10px 16px;border:3px solid transparent;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700}
+.opt small{font-size:16px;font-weight:400}.opt input:checked+span{background:var(--sun);color:#2b0f05}
+.opt input:checked+span::after{content:"✓";margin-left:auto}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:14px}
+textarea{width:100%;color:var(--ink);background:#fff;border:0;border-radius:12px;padding:12px 14px;resize:vertical}
+.lab{display:block;font-weight:700;margin:18px 0 8px}
+</style>
+<section class="step" id="s5" hidden><div class="nar"><h2 tabindex="-1">Any of these October weekends work?</h2><fieldset style="margin-top:10px"><legend>All are Thursday to Sunday in 2027. A best guess is fine. Tap as many as you like, and I’ll show you the trips that fit.</legend><div id="wks"></div></fieldset>
+<button class="go" id="on6" style="width:100%;margin-top:8px" disabled>Show me the trips</button><button class="big" id="unsure" style="margin-top:14px;text-align:center">I’ll check my calendar later</button></div><button class="back">Back</button></section>
+<style>
+#trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.trip{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border-radius:14px;overflow:hidden;font-size:17px;max-width:520px}.trip[hidden]{display:none}
+.trip svg{display:block;width:100%;height:auto}.tb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.trip h3{font-size:28px}.trip ul{margin:0;padding-left:20px}.fly{font-size:16px;margin-top:auto}
+.match,.fits{font-weight:700}.match{color:#a03010}.trip .go{width:100%}
+</style>
+<section class="step" id="s6" hidden><h2 tabindex="-1" id="h7"></h2><p>Pick the one you like best.</p><div id="trips"><article class="trip" data-id="berk" data-view="0"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#ffe3a8" d="M0 0h400v240H0z"/><circle cx="96" cy="56" r="26" fill="#ff8a5c"/><path fill="#c98f7a" d="M0 96c60-40 110-44 170-14s120-40 230 6v60H0z"/><path fill="#d9682e" d="M0 122c50-22 110-22 160-4s130-20 240-2v32H0z"/><g fill="#e8a02f"><circle cx="34" cy="128" r="18"/><circle cx="150" cy="132" r="15"/><circle cx="268" cy="130" r="17"/><circle cx="352" cy="126" r="20"/></g><g fill="#b3381f"><circle cx="70" cy="132" r="15"/><circle cx="196" cy="134" r="13"/><circle cx="312" cy="132" r="16"/></g><path fill="#3f8a99" d="M0 144h400v96H0z"/><g opacity=".45"><path fill="#e8a02f" d="M16 146h36v26H16zM252 146h32v24h-32zM334 146h36v30h-36z"/><path fill="#b3381f" d="M58 146h26v20H58zM300 146h26v22h-26z"/></g><path fill="#8c564b" d="M168 240l22-62h22l22 62z"/><path fill="#7a4a33" d="M182 200h38v4h-38zM176 218h50v4h-50z"/><path fill="#fff4dc" d="M270 200c20 8 60 8 84 0-10 16-72 16-84 0z"/><path fill="#7a4a33" d="M276 200h72v3h-72z"/></svg><div class="tb"><h3>The Berkshires, Massachusetts</h3><p class="fits"></p><p>Quiet lakes, small towns and hills covered in red and gold.</p><ul><li>Lakes and easy walks</li><li>Mount Greylock, the state’s highest peak</li><li>Small-town main streets and diners</li></ul><p class="fly">Your flight: nonstop, about 1½ hours. Then a drive of about 3 hours with me at the wheel.</p><button class="go pickt" data-v="The Berkshires, Massachusetts">Pick the Berkshires</button></div></article><article class="trip" data-id="hudson" data-view="1"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#cfe6ee" d="M0 0h400v240H0z"/><circle cx="288" cy="62" r="28" fill="#ffd45e"/><path fill="#e9b27a" d="M0 98c50-34 80-22 124-4s70-34 122-26 94 40 154 14v158H0z"/><path fill="#dd8142" d="M0 128c60-10 80-44 140-22s92 30 142 8 78-8 118 6v120H0z"/><path fill="#c65a2a" d="M0 150c44 14 96-22 158 2s96 26 146 4 68-10 96-4v88H0z"/><path fill="#9c3b22" d="M0 186c70-26 120-6 186 6s140-28 214-14v62H0z"/><path fill="#7a2c1e" d="M0 214c90-22 170-4 250 0s110-12 150-10v36H0z"/><path fill="none" stroke="#fff1cf" stroke-width="7" stroke-linecap="round" d="M150 240c10-22 70-18 78-32s-52-10-44-22 40-6 62-12"/><g fill="#e8a02f"><path d="M18 232l16-66 16 66zM44 236l13-50 13 50zM348 232l15-62 15 62zM374 236l13-76 13 76z"/></g></svg><div class="tb"><h3>Hudson Valley and Catskills, New York</h3><p class="fits"></p><p>Mountains full of red and gold leaves, with a waterfall in the middle.</p><ul><li>Fall color drives</li><li>Kaaterskill Falls</li><li>Views over the Hudson River</li></ul><p class="fly">Your flight: nonstop, about 1½ hours. Then a drive of 2 to 3 hours with me at the wheel.</p><button class="go pickt" data-v="Hudson Valley and Catskills, New York">Pick the mountains</button></div></article><article class="trip" data-id="mystic" data-view="2"><svg viewBox="0 0 400 240" aria-hidden="true"><path fill="#cfe6ee" d="M0 0h400v240H0z"/><g fill="#d9682e"><circle cx="30" cy="104" r="34"/><circle cx="122" cy="108" r="26"/><circle cx="200" cy="112" r="22"/></g><g fill="#e8a02f"><circle cx="78" cy="98" r="34"/><circle cx="162" cy="112" r="24"/></g><g fill="#b3381f"><circle cx="54" cy="120" r="26"/><circle cx="104" cy="124" r="22"/><circle cx="228" cy="122" r="16"/></g><path fill="#7a4a33" d="M0 128h250v14H0z"/><path fill="#fff9ea" d="M112 102h34v32h-34z"/><path fill="#26343a" d="M106 104l23-20 23 20z"/><path fill="#26343a" d="M124 118h10v16h-10z"/><path fill="#2c7f8c" d="M0 140h400v100H0z"/><path fill="#46aab5" d="M0 176c80-10 160 8 240 0s120-4 160 0v64H0z"/><path fill="#fff" d="M286 62v108h-52c30-26 46-62 52-108z"/><path fill="#fff1cf" d="M294 78c20 26 34 58 38 92h-38z"/><path fill="#7a4a33" d="M287 50h5v128h-5z"/><path fill="#b93a14" d="M222 178h126c-6 20-18 28-34 28h-66c-14 0-22-10-26-28z"/><path fill="#fff" opacity=".5" d="M210 214h150v4H210zM60 200h70v4H60z"/></svg><div class="tb"><h3>Mystic, Connecticut</h3><p class="fits"></p><p>A New England harbor town with sailboats, cider and fall leaves on the water.</p><ul><li>Mystic Seaport Museum</li><li>Cider and donuts</li><li>Leaf drives along the coast</li></ul><p class="fly">Your flight: nonstop, about 1½ hours. Then a drive of about 3 hours with me at the wheel.</p><button class="go pickt" data-v="Mystic, Connecticut">Pick Mystic</button></div></article></div><button class="back">Back</button></section>
+<section class="step" id="s7" hidden><div class="nar"><h2 tabindex="-1">Great pick. Now send it to Dom.</h2><p style="margin-top:10px">Copy it and text it to me, or just hand me your phone. Nothing gets booked until we talk.</p>
+<label class="lab" for="note">Anything you’d love to do, or want to skip?</label><textarea id="note" rows="2" maxlength="500"></textarea>
+<label class="lab" for="msg">Your reply</label><textarea id="msg" rows="7" readonly></textarea>
+<button class="go" id="copy" style="width:100%;margin-top:12px">Copy my answer</button><p id="st" role="status" style="min-height:1.5em;margin-top:10px"></p><p style="font-size:21px">Merry Christmas. Love, Dom</p></div><button class="back">Back</button></section>
+</main><canvas id="cf" aria-hidden="true"></canvas>
+<script>{
+const $=i=>document.getElementById(i),A=(q,r=document)=>[...r.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={step:0,a:{},w:[],done:false},_=0;
+// Each weekend lists the trips that fit it. Edit here to change dates or trips.
+const W=[['oct7','fall','October 7–10','','berk hudson'],['oct14','fall','October 14–17','','berk hudson mystic'],['oct21','fall','October 21–24','','hudson mystic'],['oct28','fall','October 28–31','Halloween weekend','mystic']].map(([id,s,d,n,t])=>({id,s,d,n,t:t.split(' ')}));
+const inS=()=>W,chosen=()=>S.a.later?inS():W.filter(w=>S.w.includes(w.id)),fitsOf=id=>chosen().filter(w=>w.t.includes(id));
+const weeks=()=>{$('wks').replaceChildren(...inS().map(w=>{const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');l.className='opt';i.className='sr';i.type='checkbox';i.id='wk-'+w.id;i.checked=S.w.includes(w.id);s.append(w.d);if(w.n){const m=document.createElement('small');m.textContent=w.n;s.append(' ',m)}
+i.addEventListener('change',()=>{S.w=i.checked?[...S.w,w.id]:S.w.filter(x=>x!==w.id);S.a.later=false;$('on6').disabled=!S.w.length;snap()});l.append(i,s);return l}));$('on6').disabled=!S.w.length};
+const trips=()=>{const T=$('trips'),m=S.a.view;A('.match').forEach(e=>e.remove());let n=0;const c=A('.trip');c.forEach(e=>{const f=fitsOf(e.dataset.id);e.hidden=!f.length;if(f.length)n++;e.querySelector('.fits').textContent=S.a.later?'':'Works '+f.map(w=>w.d).join(', ')});
+const o=['berk','hudson','mystic'];c.sort((x,y)=>(y.dataset.view===m)-(x.dataset.view===m)||o.indexOf(x.dataset.id)-o.indexOf(y.dataset.id)).forEach(e=>T.append(e));
+c.filter(e=>!e.hidden&&e.dataset.view===m).forEach(e=>{const p=document.createElement('p');p.className='match';p.textContent='Matches your coffee spot';e.querySelector('.tb').prepend(p)});
+$('h7').textContent=n===1?'This trip fits.':['','','Two','Three','Four','Five'][n]+(S.a.later?' trips to choose from.':' trips fit your dates.')};
+const snap=()=>window.claude?.hot?.snapshot(()=>({v:4,step:S.step,a:S.a,w:S.w,done:S.done,note:$('note').value}));
+const show=(n,focus=true)=>{S.step=n;A('.step').forEach((e,i)=>e.hidden=i!==n);scrollTo(0,0);
+if(n===4&&!S.done)coat();
+if(n===5)weeks();if(n===6)trips();if(n===7)reply();if(focus)$('s'+n).querySelector('h2')?.focus({preventScroll:true});snap()};
+$('gift').addEventListener('click',()=>{if($('s0').classList.contains('open'))return;$('s0').classList.add('open');setTimeout(()=>{show(1);$('s0').classList.remove('open')},calm?0:800)});
+A('[data-k]').forEach(b=>b.addEventListener('click',()=>{S.a[b.dataset.k]=b.dataset.v;show(S.step+1)}));
+A('.back:not(#skip)').forEach(b=>b.addEventListener('click',()=>show(S.step-1)));
+const c=$('scr'),x=c.getContext('2d');let hit=new Set,last=null;
+const coat=()=>{const r=$('tk').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';
+x.fillStyle='#b9c7c2';x.fillRect(0,0,r.width,r.height);x.strokeStyle='#a5b6b0';x.lineWidth=10;for(let i=-r.height;i<r.width;i+=28){x.beginPath();x.moveTo(i,r.height);x.lineTo(i+r.height,0);x.stroke()}
+x.fillStyle='#12302d';x.font='800 32px Rokkitt,Rockwell,Georgia,serif';x.textAlign='center';x.fillText('Scratch here',r.width/2,r.height/2+8);hit=new Set;last=null};
+const rub=e=>{const r=c.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;x.globalCompositeOperation='destination-out';x.lineWidth=52;x.lineCap='round';x.beginPath();const [a,b]=last||[X-.1,Y];x.moveTo(a,b);x.lineTo(X,Y);x.stroke();
+const n=Math.ceil(Math.hypot(X-a,Y-b)/12)||1;for(let i=0;i<=n;i++){const u=Math.floor((a+(X-a)*i/n)/r.width*10),v=Math.floor((b+(Y-b)*i/n)/r.height*8);if(u>=0&&u<10&&v>=0&&v<8)hit.add(u+','+v)}last=[X,Y];if(hit.size>=36)reveal()};
+c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch{}last=null;rub(e)});
+c.addEventListener('pointermove',e=>{if(e.buttons)rub(e)});
+const reveal=(party=true)=>{if(S.done&&party)return;S.done=true;c.style.opacity=0;c.style.pointerEvents='none';$('face').removeAttribute('aria-hidden');$('skip').hidden=true;$('on4').hidden=false;$('h4').textContent='Surprise, Dad!';$('p4').textContent='You choose. I’ll handle the rest.';if(party){if(!calm)pop();$('h4').focus({preventScroll:true});snap()}};
+$('skip').addEventListener('click',()=>reveal());$('on4').addEventListener('click',()=>show(5));
+addEventListener('resize',()=>{if(S.step===4&&!S.done&&Math.abs(c.clientWidth-c.width/Math.min(devicePixelRatio||1,2))>2)coat()});
+const pop=()=>{const f=$('cf'),g=f.getContext('2d'),W=f.width=innerWidth,H=f.height=innerHeight,C=['#ff7a52','#fff4dc','#ffd45e','#46aab5'];
+const P=Array.from({length:130},(_,i)=>({x:W/2,y:H*.45,u:(Math.random()-.5)*15,v:-Math.random()*15-3,r:Math.random()*6,s:6+Math.random()*7,c:C[i%4]}));const t0=performance.now();
+const go=t=>{g.clearRect(0,0,W,H);if(t-t0>3500)return;P.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.32;p.u*=.99;p.r+=.12;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});requestAnimationFrame(go)};requestAnimationFrame(go)};
+$('note').addEventListener('input',()=>{reply();snap()});$('on6').addEventListener('click',()=>{S.a.later=false;show(6)});$('unsure').addEventListener('click',()=>{S.a.later=true;S.w=[];show(6)});
+A('.pickt').forEach(b=>b.addEventListener('click',()=>{S.a.trip=b.dataset.v;S.a.tid=b.closest('.trip').dataset.id;show(7)}));
+const reply=()=>{const n=$('note').value.trim();$('msg').value=['Hey Dom, I’m in!','Trip: '+S.a.trip,S.a.later?'Dates: October, I’ll check my calendar':'Weekends that work: '+fitsOf(S.a.tid).map(w=>w.d).join(', '),'Pace: '+S.a.pace,'Music: '+S.a.music,...(n?['Also: '+n]:[])].join('\n');$('copy').textContent='Copy my answer';$('st').textContent=''};
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copy').textContent='Copied';$('st').textContent='Now paste it into a text to Dom.'}catch{$('msg').focus();$('msg').select();$('st').textContent='Press and hold the reply above, copy it, then paste it into a text to Dom.'}});
+const boot=d=>{if(!d||d.v!==4||!d.step)return;S.a=d.a||{};S.w=d.w||[];$('note').value=d.note||'';if(d.done)reveal(false);show(d.step,false)};
+const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
+}</script></body></html>

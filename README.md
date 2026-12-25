@@ -1,2 +1,1 @@
-# for-dad
-A Christmas card
+A Christmas card.
