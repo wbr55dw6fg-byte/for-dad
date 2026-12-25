@@ -76,7 +76,7 @@ const TRIPS = {
       [['Morning flight', 34.8990, -82.2100, 'Quick breakfast, then home before lunch.', 'Easy']]],
     stays: [['Homewood Suites', 'Asheville', 'Suites with kitchens, close to the Parkway.', 4.6], ['Hampton Inn', 'Black Mountain', 'Small mountain town, quieter than the city.', 4.7], ['Hotel Indigo', 'Downtown Asheville', 'Walk to everything.', 4.4]] },
   berk: { name: 'The Berkshires, Massachusetts', sign: 'The Berkshires', st: 'Massachusetts', view: 0,
-    line: 'Norman Rockwell’s actual hometown, in full fall color.',
+    line: 'The small town Norman Rockwell lived in and painted, in fall color.',
     fly: 'Nonstop, about 1½ hours', drive: 'About 3 hours from New York', ph: ['cheshire', 'redlion', 'greylock', 'stockbridge'],
     days: [
       [['Meet in New York', 40.7757, -73.8734, 'We land at LaGuardia and get right out of the city.', 'Easy'],
