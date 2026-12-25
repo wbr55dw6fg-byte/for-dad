@@ -97,7 +97,7 @@ const guide = () => {
   const t = TRIPS[S.trip];
   $('guide').innerHTML = `<div class="gal" tabindex="0" aria-label="Photos">${t.ph.map(k => `<figure><img src="${url(k, 1100, 900)}" alt="${PHOTOS[k][1]}"><figcaption>${PHOTOS[k][1]}</figcaption></figure>`).join('')}</div>
 <div class="g"><div><h2 tabindex="-1">${t.sign}, ${t.st}</h2><p class="lead">${t.line}</p></div>
-<div class="facts"><div class="sign green">Getting there<b>${t.fly}</b></div><div class="sign green">On the road<b>${t.drive}</b></div><div class="sign green">Who’s coming<b>You, me and Dante</b></div></div>
+<div class="facts"><div class="sign green">Your flight<b>${t.fly}</b></div><div class="sign green">Drive after we land<b>${t.drive}</b></div><div class="sign green">Who’s coming<b>You, me and Dante</b></div></div>
 <div><h3 style="font-size:30px">What we could do</h3><p>Tap a day. Tell me what you like, and swap what you don’t.</p><div class="tabs" role="tablist">${DAYS.map((d, i) => `<button role="tab" id="d${i}" aria-controls="day" aria-selected="${i === S.day}">${d}</button>`).join('')}</div>
 <div class="day" id="day" role="tabpanel"><div id="map" aria-label="Map of the day"></div><div id="stops"></div></div></div>
 <div><h3 style="font-size:30px">Where we could stay</h3><p>Examples in the right range. I’ll book once we pick dates.</p><div class="stays">${t.stays.map((s, i) => `<div class="sign blue"><h4>${s[0]}</h4><p class="rt">${s[1]}. Guests rate it ${s[3]} out of 5.</p><p>${s[2]}</p><button class="chip" data-s="${i}" aria-pressed="${S.stay[S.trip] === i}"></button></div>`).join('')}</div></div>
