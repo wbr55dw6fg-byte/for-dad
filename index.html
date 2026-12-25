@@ -4,35 +4,37 @@
 <title>For Dad</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head><body>
 
 <main>
 <section class="step" id="s1" hidden>
   <div class="pad"><h2 tabindex="-1">Two quick questions first. Where’s your morning coffee?</h2></div>
   <div class="bands">
-    <button class="band" data-k="view" data-v="0" data-ph="stockbridge"><b>By a quiet lake</b></button>
-    <button class="band" data-k="view" data-v="1" data-ph="pisgah"><b>Up in the mountains</b></button>
-    <button class="band" data-k="view" data-v="2" data-ph="northbeach"><b>Facing the water</b></button>
+    <button class="band" data-k="view" data-v="0" data-ph="palisade2"><b>By a big blue lake</b></button>
+    <button class="band" data-k="view" data-v="1" data-ph="ridgesun"><b>Up in the mountains</b></button>
+    <button class="band" data-k="view" data-v="2" data-ph="clearwater"><b>Toes in the sand</b></button>
   </div>
 </section>
 
 <section class="step mid" id="s2" hidden>
   <h2 tabindex="-1">What’s your speed on a day off?</h2>
-  <div class="limit" aria-hidden="true"><i>Speed limit</i><strong id="mph">45</strong></div>
-  <p id="paceText" class="big" aria-live="polite"></p>
-  <input type="range" id="pace" min="0" max="2" step="1" value="1" aria-label="Your speed on a day off">
-  <button class="go" id="paceGo">That’s me</button><button class="back">Back</button>
+  <div class="paces">
+    <button data-pace="0" aria-pressed="false"><span class="limit"><i>Speed limit</i><strong>25</strong></span><b>Take it easy<small>Good views, good food, good chair.</small></b></button>
+    <button data-pace="1" aria-pressed="false"><span class="limit"><i>Speed limit</i><strong>45</strong></span><b>A bit of both<small>One good walk, then relax.</small></b></button>
+    <button data-pace="2" aria-pressed="false"><span class="limit"><i>Speed limit</i><strong>65</strong></span><b>Keep me moving<small>Wear me out.</small></b></button>
+  </div><button class="back">Back</button>
 </section>
 
 <section class="step mid" id="s3" hidden>
   <h2 tabindex="-1" id="h3">Scratch it off.</h2>
   <div id="tk"><div id="face" class="sign green" aria-hidden="true">
     <span class="tab">Next exit</span>
-    <h3>Road trip</h3><p class="who">Dad, Dom and my brother</p>
-    <dl><div><dt>When</dt><dd>June or October 2027</dd></div><div><dt>Where</dt><dd>You pick</dd></div><div><dt>Flying out</dt><dd>Pittsburgh, with my brother next to you</dd></div><div><dt>Flights and hotel</dt><dd>On me</dd></div></dl></div>
+    <h3>Road trip</h3><p class="who">Dad, Dom and Dante</p>
+    <dl><div><dt>When</dt><dd>June or October 2027</dd></div><div><dt>Where</dt><dd>You pick</dd></div><div><dt>Leaving from</dt><dd>Pittsburgh, with Dante next to you</dd></div><div><dt>Flights and hotel</dt><dd>On me</dd></div></dl></div>
     <canvas id="scr" aria-hidden="true"></canvas></div>
   <button class="back" id="skip">Reveal it without scratching</button><button class="go" id="on3" hidden>Let’s pick it</button>
 </section>
@@ -40,8 +42,8 @@
 <section class="step" id="s4" hidden>
   <div class="pad"><h2 tabindex="-1">June or October?</h2><p>You can go back and change it.</p></div>
   <div class="bands">
-    <button class="band" data-k="season" data-v="june" data-ph="desoto"><b>June</b><small>Beach, big lake or green mountains</small></button>
-    <button class="band" data-k="season" data-v="fall" data-ph="bear"><b>October</b><small>When the leaves turn</small></button>
+    <button class="band" data-k="season" data-v="june" data-ph="sunset3"><b>June</b><small>A beach, a giant lake or blue mountains</small></button>
+    <button class="band" data-k="season" data-v="fall" data-ph="mill"><b>October</b><small>Leaves, gorges and Niagara Falls</small></button>
     <button class="band plain" data-k="season" data-v="any"><b>Show me both</b></button>
   </div><button class="back">Back</button>
 </section>
@@ -76,7 +78,7 @@
   <span class="gtag"><small>To</small> Dad<br><small>From</small> Dom</span><span class="tip">Tap to unwrap</span></button>
 <canvas id="cf" aria-hidden="true"></canvas>
 
-<script src="data.js?v=11" defer></script>
+<script src="data.js?v=12" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body></html>
